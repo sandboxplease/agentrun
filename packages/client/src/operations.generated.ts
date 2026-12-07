@@ -4134,6 +4134,12 @@ export type GetLocalModelResponse = {
   refused: string | null;
 };
 
+/** The Composio identity of one saved MCP server (GET /settings/mcp-servers/{name}/composio-id). */
+export type GetMcpServerComposioIdResponse = {
+  name: string;
+  composio_server_id: string | null;
+};
+
 /** The model gateway in force: the environment's, the one saved here, or none (GET /settings/model-gateway). */
 export type GetModelGatewayResponse = {
   source: "env" | "console" | null;
@@ -8769,6 +8775,7 @@ export const OPERATIONS: Readonly<Record<string, Operation>> = {
   getEmailAccount: {"method":"GET","path":"/settings/email","pathParams":[],"multiSegment":[],"query":[],"headers":[],"body":null,"answer":"json","secret":false,"publicFields":[],"tagged":false},
   getGitHubConnection: {"method":"GET","path":"/integrations/github","pathParams":[],"multiSegment":[],"query":[],"headers":[],"body":null,"answer":"json","secret":false,"publicFields":[],"tagged":false},
   getLocalModel: {"method":"GET","path":"/settings/local-model","pathParams":[],"multiSegment":[],"query":[],"headers":[],"body":null,"answer":"json","secret":false,"publicFields":[],"tagged":false},
+  getMcpServerComposioId: {"method":"GET","path":"/settings/mcp-servers/{name}/composio-id","pathParams":["name"],"multiSegment":[],"query":[],"headers":[],"body":null,"answer":"json","secret":false,"publicFields":[],"tagged":false},
   getModelGateway: {"method":"GET","path":"/settings/model-gateway","pathParams":[],"multiSegment":[],"query":[],"headers":[],"body":null,"answer":"json","secret":false,"publicFields":[],"tagged":false},
   getPrices: {"method":"GET","path":"/settings/prices","pathParams":[],"multiSegment":[],"query":[],"headers":[],"body":null,"answer":"json","secret":false,"publicFields":[],"tagged":false},
   getSecretGrants: {"method":"GET","path":"/settings/secret-grants","pathParams":[],"multiSegment":[],"query":[],"headers":[],"body":null,"answer":"json","secret":false,"publicFields":[],"tagged":false},
@@ -9140,6 +9147,8 @@ export function resources(call: Call) {
       getGitHubConnection: (options?: RequestOptions): Promise<GetGitHubConnectionResponse> => call("getGitHubConnection", [], undefined, undefined, options),
       /** This machine, its Ollama, the free local model recommended for them, and the pull here (GET /settings/local-model). */
       getLocalModel: (options?: RequestOptions): Promise<GetLocalModelResponse> => call("getLocalModel", [], undefined, undefined, options),
+      /** The Composio identity of one saved MCP server (GET /settings/mcp-servers/{name}/composio-id). */
+      getMcpServerComposioId: (name: string, options?: RequestOptions): Promise<GetMcpServerComposioIdResponse> => call("getMcpServerComposioId", [name], undefined, undefined, options),
       /** The model gateway in force: the environment's, the one saved here, or none (GET /settings/model-gateway). */
       getModelGateway: (options?: RequestOptions): Promise<GetModelGatewayResponse> => call("getModelGateway", [], undefined, undefined, options),
       /** The prices this server meters computer time and browser time at, with where each comes from (GET /settings/prices). */
